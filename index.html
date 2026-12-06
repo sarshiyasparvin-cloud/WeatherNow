@@ -1,0 +1,88 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="weather-container">
+
+        <h1>WeatherNow ☀️</h1>
+        <p class="subtitle">Your daily weather companion</p>
+
+        <form class="search-form">
+            <label for="city">Search City</label>
+            <input type="text" id="city" placeholder="Enter city name">
+            <button type="submit">Search</button>
+        </form>
+
+        <section class="current-weather">
+            <h2>Chennai</h2>
+            <p>Sunny Day ☀️</p>
+            <h1 class="current-temp">32°C</h1>
+            <div class="weather-details">
+                <p>💨 Wind: 12 km/h</p>
+                <p>💧 Humidity: 65%</p>
+            </div>
+        </section>
+
+        <section class="forecast">
+            <h2>7-Day Forecast</h2>
+
+            <div class="forecast-row">
+
+                <div class="forecast-card">
+                    <h3>Mon</h3>
+                    <p>☀️</p>
+                    <p>33° / 25°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Tue</h3>
+                    <p>⛅</p>
+                    <p>31° / 24°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Wed</h3>
+                    <p>🌧️</p>
+                    <p>29° / 23°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Thu</h3>
+                    <p>☁️</p>
+                    <p>30° / 24°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Fri</h3>
+                    <p>☀️</p>
+                    <p>34° / 26°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Sat</h3>
+                    <p>⛅</p>
+                    <p>32° / 25°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Sun</h3>
+                    <p>🌧️</p>
+                    <p>28° / 22°</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
