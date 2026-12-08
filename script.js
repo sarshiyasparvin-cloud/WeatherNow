@@ -1,56 +1,108 @@
 
 
-// Week 2 - WeatherNow Dashboard
-
-// 1. Sample weather data
-const sampleWeather = {
-    current: {
-        city: "Chennai",
-        temperature: 32,
-        condition: "sunny",
-        humidity: 65,
-        wind: 12
-    },
-
-    daily: [
-        { date: "2026-12-08", temperature: 31, condition: "sunny" },
-        { date: "2026-12-09", temperature: 29, condition: "cloudy" },
-        { date: "2026-12-10", temperature: 28, condition: "rain" },
-        { date: "2026-12-11", temperature: 30, condition: "sunny" },
-        { date: "2026-12-12", temperature: 27, condition: "rain" },
-        { date: "2026-12-13", temperature: 29, condition: "cloudy" },
-        { date: "2026-12-14", temperature: 32, condition: "sunny" }
-    ]
-};
-
-// 2. Temperature unit
+// 1. Temperature unit
 let unit = "C";
+
+// 2. Store live weather data
+let weatherData = null;
 
 // 3. Convert Celsius to Fahrenheit
 function toFahrenheit(c) {
     return Math.round((c * 9 / 5) + 32);
 }
 
-// 4. Get weather emoji
+// 4. Get weather condition from Open-Meteo weather codes
+function getWeatherCondition(code) {
+    if (code === 0 || code === 1) return "sunny";
+
+    if ([2, 3, 45, 48].includes(code)) return "cloudy";
+
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+        return "rain";
+    }
+
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
+
+    if ([95, 96, 99].includes(code)) return "storm";
+
+    return "cloudy";
+}
+
+// 5. Get weather emoji
 function getWeatherEmoji(condition) {
     const emojis = {
         sunny: "☀️",
         cloudy: "☁️",
-        rain: "🌧️"
+        rain: "🌧️",
+        snow: "❄️",
+        storm: "⛈️"
     };
 
     return emojis[condition] || "🌤️";
 }
 
-// 5. Format temperature
+// 6. Format temperature
 function formatTemperature(c) {
-    const temperature = unit === "C" ? c : toFahrenheit(c);
+    const temperature = unit === "C" ? Math.round(c) : toFahrenheit(c);
     return `${temperature}°${unit}`;
 }
 
-// 6. Render current weather
+// 7. Get city coordinates
+async function getCoordinates(city) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Unable to find city. Please try again.");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error("City not found. Please enter a valid city name.");
+    }
+
+    return data.results[0];
+}
+
+// 8. Get live weather data
+async function getWeather(lat, lon) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Unable to fetch weather data.");
+    }
+
+    return await response.json();
+}
+
+// 9. Convert API response into dashboard format
+function formatWeatherData(city, data) {
+    return {
+        current: {
+            city: city.name,
+            temperature: data.current.temperature_2m,
+            condition: getWeatherCondition(data.current.weather_code),
+            humidity: data.current.relative_humidity_2m,
+            wind: data.current.wind_speed_10m
+        },
+
+        daily: data.daily.time.map((date, index) => ({
+            date: date,
+            temperature: data.daily.temperature_2m_max[index],
+            minTemperature: data.daily.temperature_2m_min[index],
+            condition: getWeatherCondition(data.daily.weather_code[index])
+        }))
+    };
+}
+
+// 10. Render current weather
 function renderCurrent(data) {
     document.getElementById("cityName").textContent = data.city;
+
     document.getElementById("currentTemp").textContent =
         formatTemperature(data.temperature);
 
@@ -64,7 +116,7 @@ function renderCurrent(data) {
         data.wind + " km/h";
 }
 
-// 7. Render 7-day forecast
+// 11. Render 7-day forecast
 function renderForecast(days) {
     const forecastContainer = document.getElementById("forecast");
     forecastContainer.innerHTML = "";
@@ -79,20 +131,65 @@ function renderForecast(days) {
         card.innerHTML = `
             <h3>${dayName}</h3>
             <div class="weather-icon">${getWeatherEmoji(day.condition)}</div>
-            <p>${formatTemperature(day.temperature)}</p>
+            <p>High: ${formatTemperature(day.temperature)}</p>
+            <p>Low: ${formatTemperature(day.minTemperature)}</p>
         `;
 
         forecastContainer.appendChild(card);
     });
 }
 
-// 8. Render complete dashboard
+// 12. Render complete dashboard
 function renderWeather() {
-    renderCurrent(sampleWeather.current);
-    renderForecast(sampleWeather.daily);
+    if (!weatherData) return;
+
+    renderCurrent(weatherData.current);
+    renderForecast(weatherData.daily);
 }
 
-// 9. Celsius / Fahrenheit toggle
+// 13. Search city and fetch live weather
+async function searchCity(city) {
+    const message = document.getElementById("searchMessage");
+    const searchButton = document.querySelector('#searchForm button');
+
+    message.textContent = "Loading weather data...";
+    message.className = "loading";
+
+    if (searchButton) searchButton.disabled = true;
+
+    try {
+        const cityData = await getCoordinates(city);
+
+        console.log("City coordinates:", cityData);
+
+        const apiData = await getWeather(
+            cityData.latitude,
+            cityData.longitude
+        );
+
+        console.log("Live weather data:", apiData);
+
+        weatherData = formatWeatherData(cityData, apiData);
+
+        renderWeather();
+
+        message.textContent =
+            `Live weather for ${cityData.name}, ${cityData.country}`;
+
+    } catch (error) {
+        console.error("Weather error:", error);
+
+        message.textContent = error.message.includes("City not found")
+            ? error.message
+            : "Unable to load weather. Please check your internet connection and try again.";
+
+    } finally {
+        if (searchButton) searchButton.disabled = false;
+        message.className = "";
+    }
+}
+
+// 14. Celsius / Fahrenheit toggle
 document.getElementById("unitToggle").addEventListener("click", function () {
     unit = unit === "C" ? "F" : "C";
 
@@ -101,25 +198,22 @@ document.getElementById("unitToggle").addEventListener("click", function () {
     renderWeather();
 });
 
-// 10. Search city form
+// 15. Search city form
 document.getElementById("searchForm").addEventListener("submit", function (event) {
     event.preventDefault();
 
     const cityInput = document.getElementById("cityInput");
     const city = cityInput.value.trim();
-    const message = document.getElementById("searchMessage");
 
     if (city === "") {
-        message.textContent = "Please enter a city name!";
+        document.getElementById("searchMessage").textContent =
+            "Please enter a city name!";
         return;
     }
 
-    sampleWeather.current.city = city;
-    message.textContent = `Showing sample weather for ${city}`;
-
-    renderWeather();
+    searchCity(city);
     cityInput.value = "";
 });
 
-// 11. Display dashboard initially
-renderWeather();
+// 16. Load live Chennai weather initially
+searchCity("Chennai");

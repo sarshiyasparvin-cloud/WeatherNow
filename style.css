@@ -1,6 +1,6 @@
 
 
-/* ===== GLOBAL STYLING ===== */
+/* ===== GLOBAL RESET ===== */
 
 * {
     margin: 0;
@@ -31,6 +31,7 @@ h1 {
 .container > h1 {
     font-size: 38px;
     margin-bottom: 25px;
+    letter-spacing: 1px;
 }
 
 /* ===== SEARCH BAR ===== */
@@ -51,11 +52,12 @@ h1 {
     font-size: 16px;
     outline: none;
     background: white;
+    transition: 0.3s;
 }
 
 #cityInput:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 8px #93c5fd;
+    box-shadow: 0 0 10px #93c5fd;
 }
 
 button {
@@ -75,6 +77,13 @@ button:hover {
     transform: translateY(-2px);
 }
 
+button:disabled {
+    background: #93c5fd;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+
 /* ===== SEARCH MESSAGE ===== */
 
 #searchMessage {
@@ -82,18 +91,24 @@ button:hover {
     color: #1d4ed8;
     margin: 10px 0 20px;
     font-size: 14px;
+    min-height: 20px;
 }
 
 /* ===== CURRENT WEATHER CARD ===== */
 
 .current-weather {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     padding: 35px;
     border-radius: 22px;
     text-align: center;
     box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
     border: 1px solid #bfdbfe;
     margin: 20px 0 35px;
+    transition: 0.3s;
+}
+
+.current-weather:hover {
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.2);
 }
 
 .current-weather h2 {
@@ -111,6 +126,7 @@ button:hover {
     font-size: 65px;
     color: #2563eb;
     margin: 10px 0 20px;
+    font-weight: 700;
 }
 
 .current-weather p {
@@ -169,10 +185,28 @@ button:hover {
 }
 
 .forecast-card p {
-    font-size: 19px;
+    font-size: 15px;
     font-weight: bold;
     color: #2563eb;
     margin-top: 12px;
+}
+
+/* ===== LOADING ANIMATION ===== */
+
+#searchMessage.loading {
+    color: #2563eb;
+    font-weight: 600;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
@@ -220,4 +254,30 @@ button:hover {
     .current-weather p {
         margin: 8px;
     }
+}
+
+/* ===== COMPACT CURRENT WEATHER CARD ===== */
+
+.current-weather {
+    padding: 25px;
+}
+
+.current-weather h2 {
+    margin-bottom: 5px;
+}
+
+#currentEmoji {
+    margin: 5px;
+}
+
+#currentTemp {
+    margin: 5px 0 12px;
+}
+
+.current-weather p {
+    margin: 8px 18px;
+}
+
+#unitToggle {
+    margin: 12px auto 0;
 }
