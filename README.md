@@ -1,59 +1,46 @@
 
 # 🌤️ WeatherNow – City Weather Dashboard
 
-## 📌 About the Project
+A responsive weather dashboard built using HTML, CSS, and JavaScript that displays real-time weather information for cities around the world.
 
-WeatherNow is a simple and responsive weather dashboard developed using HTML, CSS and JavaScript.
+## 🚀 Features
 
-It displays current weather information and a 7-day weather forecast using sample weather data.
-
-## ✨ Features
-
-- Displays current city weather information.
-- Dynamically generates seven-day forecast cards.
-- Displays weather emojis based on weather conditions.
-- Celsius (°C) and Fahrenheit (°F) temperature toggle.
-- City search functionality.
-- Validation for empty search input.
-- Responsive and modern user interface.
+- Search weather by city name.
+- Display live temperature, humidity, and wind speed.
+- Show a 7-day weather forecast.
+- Convert temperature between Celsius and Fahrenheit.
+- Save favourite cities using localStorage.
+- Load favourite cities with one click.
+- Remove saved favourite cities.
+- Remember the last searched city and selected temperature unit.
+- Responsive design for mobile, tablet, and desktop.
+- Keyboard accessibility.
 
 ## 🛠️ Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
+- Open-Meteo Weather API
+- Open-Meteo Geocoding API
+- Browser localStorage
 
-## 📚 What I Learned
+## 📸 Screenshots
 
-- JavaScript objects and arrays.
-- DOM manipulation.
-- Template literals.
-- Event handling.
-- Temperature conversion.
-- Dynamic HTML rendering.
+Add your WeatherNow dashboard screenshot here.
 
-## 📂 Project Structure
+## 🌐 Live Demo
 
-- `index.html` – Website structure
-- `style.css` – Website styling
-- `script.js` – Weather data and functionality
-- `README.md` – Project documentation
+[Add your GitHub Pages live website link here]
 
-## 🚀 How to Run
+## 💻 GitHub Repository
 
-1. Download or clone this repository.
-2. Open the WeatherNow folder in VS Code.
-3. Open `index.html` using Live Server.
-4. Explore the weather dashboard.
+[Add your GitHub repository link here]
 
-## 📍 Project Status
+## 👩‍💻 Developed By
 
-Week 2 completed – SkillMe Remote Web Development Internship.
+Arshiya
 
-## 📝 Note
+Remote Web Development Internship – SkillMe
 
-This version uses sample weather data. It does not yet fetch real-time weather information from an API.
-
----
-
-**Developed as part of my Web Development Internship at SkillMe.**
+**Project:** WeatherNow – City Weather Dashboard

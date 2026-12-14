@@ -14,14 +14,22 @@
         <h1>🌤️ WeatherNow</h1>
 
         <form id="searchForm">
-            <input type="text" id="cityInput" placeholder="Enter city name">
+            <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name"
+            aria-label="Enter city name"
+>
             <button type="submit">Search</button>
         </form>
 
         <p id="searchMessage"></p>
 
         <section class="current-weather">
-            <h2 id="cityName">Chennai</h2>
+        <div class="city-heading">
+        <h2 id="cityName">Chennai</h2>
+        <button id="saveCityBtn" type="button">☆ Save City</button>
+        </div>
             <div id="currentEmoji"></div>
             <h1 id="currentTemp"></h1>
 
@@ -29,6 +37,11 @@
             <p>Wind: <span id="wind"></span></p>
 
             <button id="unitToggle">Switch to °F</button>
+        </section>
+        <!-- Favourite Cities -->
+        <section class="favorites-section">
+            <h2>⭐ Favourite Cities</h2>
+            <div id="favoritesList" class="favorites-list"></div>
         </section>
 
         <h2>7-Day Forecast</h2>

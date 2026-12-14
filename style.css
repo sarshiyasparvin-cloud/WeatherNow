@@ -281,3 +281,191 @@ button:disabled {
 #unitToggle {
     margin: 12px auto 0;
 }
+.city-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#saveCityBtn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#saveCityBtn:hover {
+    background: #1d4ed8;
+}
+
+#saveCityBtn:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+/* Favourite Cities */
+
+.favorites-section {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.favorites-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.favorite-city {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.favorite-city:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.favorite-city:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+.favorite-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.remove-city {
+    border: none;
+    background: #ef4444;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.remove-city:hover {
+    background: #dc2626;
+}
+
+.remove-city:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 2px;
+}
+
+/* =================================
+   WEEK 4 - MOBILE RESPONSIVENESS
+================================= */
+
+/* Prevent unwanted horizontal scrolling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Search section */
+#searchForm {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#cityInput {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Forecast layout */
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+/* Mobile screens */
+@media screen and (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .current-weather {
+        padding: 15px;
+    }
+
+    #searchForm {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #cityInput,
+    #searchForm button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .forecast-card {
+        padding: 10px;
+        min-width: 0;
+    }
+
+    .favorites-list {
+        gap: 8px;
+    }
+
+    .favorite-city {
+        padding: 9px 12px;
+    }
+
+    .city-heading {
+        gap: 8px;
+    }
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+
+/* Smooth transitions */
+button {
+    transition: background-color 0.3s ease;
+}

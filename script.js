@@ -1,7 +1,8 @@
 
 
 // 1. Temperature unit
-let unit = "C";
+// Load previously selected temperature unit
+let unit = localStorage.getItem("weatherUnit") || "C";
 
 // 2. Store live weather data
 let weatherData = null;
@@ -170,6 +171,8 @@ async function searchCity(city) {
         console.log("Live weather data:", apiData);
 
         weatherData = formatWeatherData(cityData, apiData);
+        // Remember last searched city
+        localStorage.setItem("lastCity", cityData.name);
 
         renderWeather();
 
@@ -192,6 +195,7 @@ async function searchCity(city) {
 // 14. Celsius / Fahrenheit toggle
 document.getElementById("unitToggle").addEventListener("click", function () {
     unit = unit === "C" ? "F" : "C";
+    localStorage.setItem("weatherUnit", unit);
 
     this.textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
 
@@ -215,5 +219,150 @@ document.getElementById("searchForm").addEventListener("submit", function (event
     cityInput.value = "";
 });
 
-// 16. Load live Chennai weather initially
-searchCity("Chennai");
+// Load previously searched city
+const lastCity = localStorage.getItem("lastCity") || "Chennai";
+
+searchCity(lastCity);
+
+// Set correct temperature button text
+document.getElementById("unitToggle").textContent =
+    unit === "C" ? "Switch to °F" : "Switch to °C";
+// Load saved favourite cities
+let favoriteCities = [];
+
+try {
+    favoriteCities = JSON.parse(
+        localStorage.getItem("favoriteCities")
+    ) || [];
+
+    if (!Array.isArray(favoriteCities)) {
+        favoriteCities = [];
+    }
+} catch (error) {
+    favoriteCities = [];
+}
+
+// Save favourite cities to localStorage
+function saveFavorites() {
+    localStorage.setItem(
+        "favoriteCities",
+        JSON.stringify(favoriteCities)
+    );
+}
+// Display favourite cities
+
+function renderFavorites() {
+
+    const favoritesList = document.getElementById("favoritesList");
+
+    favoritesList.innerHTML = "";
+
+    favoriteCities.forEach((city, index) => {
+
+        const cityWrapper = document.createElement("div");
+        cityWrapper.className = "favorite-item";
+
+        // City button
+        const cityButton = document.createElement("button");
+        cityButton.className = "favorite-city";
+        cityButton.type = "button";
+        cityButton.textContent = city.name;
+
+        cityButton.addEventListener("click", async function () {
+
+            try {
+                const apiData = await getWeather(
+                    Number(city.latitude),
+                    Number(city.longitude)
+                );
+
+                weatherData = formatWeatherData(
+                {
+                    name: city.name
+                },
+                apiData
+                );
+
+                renderWeather();
+
+document.getElementById("searchMessage").textContent =
+    "Weather loaded for " + city.name;
+
+                document.getElementById("searchMessage").textContent =
+                    "Weather loaded for " + city.name;
+
+            } catch (error) {
+                alert("Unable to load city weather.");
+            }
+
+        });
+
+        // Remove button
+        const removeButton = document.createElement("button");
+        removeButton.className = "remove-city";
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", "Remove " + city.name);
+
+        removeButton.addEventListener("click", function () {
+
+            favoriteCities.splice(index, 1);
+
+            saveFavorites();
+            renderFavorites();
+
+        });
+
+        cityWrapper.appendChild(cityButton);
+        cityWrapper.appendChild(removeButton);
+
+        favoritesList.appendChild(cityWrapper);
+
+    });
+}
+
+
+
+// 19. Save City button functionality
+const saveCityBtn = document.getElementById("saveCityBtn");
+
+saveCityBtn.addEventListener("click", function () {
+
+    if (!weatherData) {
+        alert("Search for a city first!");
+        return;
+    }
+
+    const city = weatherData.current.city;
+
+    const alreadySaved = favoriteCities.some(
+        item => item.name.toLowerCase() === city.toLowerCase()
+    );
+
+    if (alreadySaved) {
+        alert("This city is already saved!");
+        return;
+    }
+
+    // Get coordinates of the current city
+    getCoordinates(city).then(cityData => {
+
+        favoriteCities.push({
+            name: cityData.name,
+            latitude: cityData.latitude,
+            longitude: cityData.longitude
+        });
+
+        saveFavorites();
+        renderFavorites();
+
+        alert(cityData.name + " added to favourites!");
+
+    }).catch(error => {
+        alert(error.message);
+    });
+
+});
+
+// Display saved cities when website opens
+    renderFavorites();
